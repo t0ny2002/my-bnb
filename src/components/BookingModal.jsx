@@ -1,5 +1,12 @@
-// src/components/BookingModal.jsx
 import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  addDays,
+  differenceInCalendarDays,
+  format,
+  parse,
+  startOfDay,
+} from 'date-fns';
+import { enAU } from 'date-fns/locale/en-AU';
 import { motion as Motion } from 'framer-motion';
 import { DateRange } from 'react-date-range';
 import 'react-date-range/dist/styles.css';
@@ -7,34 +14,23 @@ import 'react-date-range/dist/theme/default.css';
 import './BookingModal.css';
 import { BLOCKED_DATE_RANGES } from '../config/blockedDates';
 
-/* ========= helpers for fake “booked-out” dates ========= */
-
-function addDays(date, days) {
-  const d = new Date(date);
-  d.setDate(d.getDate() + days);
-  return d;
-}
-
 function expandRangesToDates(ranges) {
   const dates = [];
-  for (const r of ranges) {
-    let cur = new Date(r.startDate);
-    while (cur <= r.endDate) {
-      dates.push(new Date(cur));
-      cur = addDays(cur, 1);
+  for (const { start, end } of ranges) {
+    const startDate = parse(start, 'yyyy-MM-dd', new Date());
+    const endDate = parse(end, 'yyyy-MM-dd', new Date());
+    for (let day = startDate; day <= endDate; day = addDays(day, 1)) {
+      dates.push(day);
     }
   }
   return dates;
 }
 
-/* ==================== component ==================== */
-
 export default function BookingModal({ property, onClose }) {
   const closeButtonRef = useRef(null);
   const modalRef = useRef(null);
   const previousFocusRef = useRef(null);
-  const [checkIn, setCheckIn] = useState('');
-  const [checkOut, setCheckOut] = useState('');
+  const [hasSelectedDates, setHasSelectedDates] = useState(false);
   const [guests, setGuests] = useState(1);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -42,38 +38,28 @@ export default function BookingModal({ property, onClose }) {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
-  // calendar selection state
-  const [range, setRange] = useState([
+  const [range, setRange] = useState(() => [
     {
-      startDate: new Date(),
-      endDate: addDays(new Date(), 1),
+      startDate: startOfDay(new Date()),
+      endDate: addDays(startOfDay(new Date()), 1),
       key: 'selection',
     },
   ]);
 
-  // fake busy dates (same each time the modal mounts)
-  const blockedRanges = useMemo(() => {
-    const rangesForProperty =
-      BLOCKED_DATE_RANGES[property.id] || BLOCKED_DATE_RANGES.default || [];
-
-    return rangesForProperty.map((r) => ({
-      startDate: new Date(r.start),
-      endDate: new Date(r.end),
-    }));
-  }, [property.id]);
-
   const disabledDates = useMemo(
-    () => expandRangesToDates(blockedRanges),
-    [blockedRanges]
+    () =>
+      expandRangesToDates(
+        BLOCKED_DATE_RANGES[property.id] ?? BLOCKED_DATE_RANGES.default
+      ),
+    [property.id]
   );
 
-  const nights = useMemo(() => {
-    if (!checkIn || !checkOut) return 0;
-    const start = new Date(checkIn);
-    const end = new Date(checkOut);
-    const diff = (end - start) / (1000 * 60 * 60 * 24);
-    return diff > 0 ? diff : 0;
-  }, [checkIn, checkOut]);
+  const [{ startDate, endDate }] = range;
+  const checkIn = hasSelectedDates ? format(startDate, 'd MMM yyyy') : '';
+  const checkOut = hasSelectedDates ? format(endDate, 'd MMM yyyy') : '';
+  const nights = hasSelectedDates
+    ? differenceInCalendarDays(endDate, startDate)
+    : 0;
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -171,7 +157,6 @@ export default function BookingModal({ property, onClose }) {
           mass: 0.8,
         }}
       >
-        <div className="booking-modal__accent" aria-hidden="true" />
         <button
           ref={closeButtonRef}
           type="button"
@@ -185,27 +170,32 @@ export default function BookingModal({ property, onClose }) {
         {!submitted ? (
           <>
             <h2 id="booking-modal-title" className="booking-title">
-              Request a Stay
+              Enquire about this stay
             </h2>
             <p className="booking-subtitle">
               {property.title || property.alias || property.address}
             </p>
 
-            {/* calendar block */}
             <div className="booking-calendar">
               <DateRange
                 ranges={range}
                 onChange={({ selection }) => {
                   setRange([selection]);
-                  setCheckIn(selection.startDate.toISOString().slice(0, 10));
-                  setCheckOut(selection.endDate.toISOString().slice(0, 10));
+                  setHasSelectedDates(true);
                 }}
                 moveRangeOnFirstSelection={false}
                 months={1}
-                minDate={new Date()}
+                minDate={startOfDay(new Date())}
                 disabledDates={disabledDates}
-                showDateDisplay={false} // 👈 hide the big inputs on top
-                rangeColors={['#111']} // optional: make the selection black
+                showDateDisplay={false}
+                locale={enAU}
+                ariaLabels={{
+                  prevButton: 'Previous month',
+                  nextButton: 'Next month',
+                  monthPicker: 'Select month',
+                  yearPicker: 'Select year',
+                }}
+                rangeColors={['#32635c']}
               />
             </div>
 
@@ -269,14 +259,14 @@ export default function BookingModal({ property, onClose }) {
 
               {error && <p className="booking-error">{error}</p>}
 
-              <button type="submit" className="booking-submit">
-                Submit Enquiry
+              <button type="submit" className="btn btn-primary">
+                Send enquiry
               </button>
             </form>
           </>
         ) : (
           <div className="booking-success">
-            <h2>Enquiry sent ✅</h2>
+            <h2 id="booking-modal-title">Enquiry sent</h2>
             <p>
               Thanks, {name.split(' ')[0] || 'there'}! We’ve received your
               request for{' '}
@@ -291,7 +281,7 @@ export default function BookingModal({ property, onClose }) {
               <strong>{checkOut}</strong> and get back to you at{' '}
               <strong>{email}</strong>.
             </p>
-            <button className="booking-submit" onClick={onClose}>
+            <button className="btn btn-primary" onClick={onClose}>
               Close
             </button>
           </div>

@@ -33,14 +33,14 @@ const CONTACT_METHODS = [
     label: 'Email',
     value: 'properties@crownstonequarters.com',
     href: 'mailto:properties@crownstonequarters.com',
-    note: 'Best for proposals and documents.',
+    note: 'Send us your suburb and a few details about the property.',
     icon: <FiMail />,
   },
   {
     label: 'Phone',
     value: '0431 851 428',
-    href: 'tel:+61449537675',
-    note: 'Mon–Fri, 9am–6pm AEST',
+    href: 'tel:+61431851428',
+    note: 'Mon–Fri, 9 am–6 pm Sydney time',
     icon: <FiPhone />,
   },
   {
@@ -49,13 +49,6 @@ const CONTACT_METHODS = [
     note: 'Inspections across Greater Sydney.',
     icon: <FiMapPin />,
   },
-];
-
-const TRUST_BADGES = [
-  'Compliance-first',
-  'Transparent reporting',
-  'No-party policy',
-  'Predictable payouts',
 ];
 
 const emailOk = (v) => EMAIL_RE.test(v.trim());
@@ -124,15 +117,16 @@ export default function Contact() {
   };
 
   return (
-    <main className="contact" aria-labelledby="contact-title">
-      <div className="container contact__wrap">
+    <main className="contact page-intro" aria-labelledby="contact-title">
+      <div className="page-shell contact__wrap">
         <section className="contact__info">
           <header className="contact__header">
-            <p className="contact__eyebrow">Crownstone Quarters</p>
-            <h1 id="contact-title">Contact</h1>
-            <p className="lead">
-              Tell us a little about your property and goals. We’ll reply fast
-              with next steps and a clear path to returns.
+            <h1 id="contact-title" className="page-heading">
+              Talk to us about your place
+            </h1>
+            <p className="page-lead">
+              Tell us where your property is and what you’re weighing up. We’ll
+              come back to you about an appraisal or a walkthrough.
             </p>
           </header>
 
@@ -156,14 +150,6 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-
-          <div className="contact__badges" aria-label="Trust">
-            {TRUST_BADGES.map((badge) => (
-              <span className="contact-badge" key={badge}>
-                {badge}
-              </span>
-            ))}
-          </div>
         </section>
 
         <section className="contact__form" aria-label="Contact form">
@@ -186,7 +172,7 @@ export default function Contact() {
 
             <div className="contact-form__header">
               <h2>Send an enquiry</h2>
-              <p>Share the essentials and we’ll come back with next steps.</p>
+              <p>Fields marked with an asterisk are required.</p>
             </div>
 
             <div className="field">
@@ -309,14 +295,17 @@ export default function Contact() {
               >
                 {status.state === 'loading' ? 'Sending…' : 'Send message'}
               </button>
-              <p id="form-status" className={`status ${status.state}`}>
+              <p
+                id="form-status"
+                className={`status ${status.state}`}
+                role="status"
+              >
                 {status.msg}
               </p>
             </div>
 
-            <p className="tiny">
-              By submitting, you agree to our no-spam policy. We only use your
-              details to reply.
+            <p className="contact-privacy">
+              We use your contact details to respond to your enquiry.
             </p>
           </form>
         </section>

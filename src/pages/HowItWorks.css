@@ -1,569 +1,94 @@
-.how-page {
-  --how-bg: #fff3e3;
-  --how-band: #fff9f0;
-  --how-band-strong: #fff0dd;
-  --how-surface: #ffffff;
-  --how-ink: #111317;
-  --how-muted: #646873;
-  --how-line: #ded0bf;
-  --how-line-strong: #b9a794;
-  --how-accent: #ff4669;
-  --how-accent-dark: #d93555;
-  --how-shadow: 0 24px 56px rgba(79, 56, 32, 0.12);
-
-  min-height: 100dvh;
-  color: var(--how-ink);
-  background-color: var(--how-bg);
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.5),
-    rgba(255, 243, 227, 0)
-  ) !important;
-}
-
-.how-page .how-shell {
-  width: min(1180px, calc(100vw - 48px));
-  margin-inline: auto;
-}
-
-.how-page .how-eyebrow {
-  margin: 0 0 14px;
-  color: var(--how-accent-dark);
-  font-size: 0.78rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.how-page .how-hero {
-  position: relative;
-  padding: calc(var(--nav-h, 90px) + 78px) 0 82px;
-  overflow: hidden;
-}
-
-.how-page .how-hero::before {
-  content: '' !important;
-  position: absolute;
-  inset: auto 0 0;
-  display: block !important;
-  height: 54%;
-  background: linear-gradient(
-    180deg,
-    rgba(255, 243, 227, 0),
-    #fff9f0
-  ) !important;
-  pointer-events: none;
-}
-
-.how-page .how-hero__grid {
-  position: relative;
-  z-index: 1;
+.how-intro,
+.how-process__layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(320px, 0.42fr);
-  gap: clamp(30px, 5vw, 76px);
-  align-items: end;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1fr);
+  gap: clamp(28px, 7vw, 100px);
 }
 
-.how-page .how-hero__copy {
-  max-width: 780px;
+.how-intro {
+  align-items: center;
 }
 
-.how-page .how-hero h1 {
-  max-width: 9ch;
-  margin: 0;
-  color: var(--how-ink);
-  font-size: clamp(4rem, 8vw, 7.4rem);
-  font-weight: 900;
-  letter-spacing: -0.06em;
-  line-height: 0.88;
+.how-intro img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 48px 12px 12px;
 }
 
-.how-page .how-hero__copy > p:last-of-type {
-  max-width: 710px;
-  margin: 26px 0 0;
-  color: var(--how-muted);
-  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
-  line-height: 1.6;
-}
-
-.how-page .how-hero__actions {
+.how-intro__actions {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
+  gap: 14px 20px;
+  margin-top: 23px;
 }
 
-.how-page .how-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  min-height: 48px;
-  padding: 0 18px;
-  border-radius: 14px;
-  font-weight: 900;
-  text-decoration: none;
-  transition:
-    transform 160ms ease,
-    background 160ms ease,
-    border-color 160ms ease;
+.how-process {
+  padding: clamp(35px, 7vw, 95px) 0;
+  background: var(--sage);
 }
 
-.how-page .how-btn--primary {
-  border: 1px solid var(--how-accent) !important;
-  background: var(--how-accent) !important;
-  color: #fff !important;
-}
-
-.how-page .how-btn--primary:hover {
-  transform: translateY(-1px);
-  border-color: var(--how-accent-dark) !important;
-  background: var(--how-accent-dark) !important;
-}
-
-.how-page .how-btn--ghost {
-  border: 1px solid var(--how-line-strong);
-  background: rgba(255, 255, 255, 0.62);
-  color: var(--how-ink);
-}
-
-.how-page .how-btn--ghost:hover {
-  transform: translateY(-1px);
-  border-color: var(--how-ink);
-  background: #fff;
-}
-
-.how-page .how-hero__panel {
+.how-stepper button {
   display: grid;
-  gap: 18px;
-  padding: 24px;
-  border: 1px solid var(--how-line);
-  border-radius: 30px;
-  background: rgba(255, 255, 255, 0.74);
-  box-shadow: var(--how-shadow) !important;
-  backdrop-filter: blur(10px);
-}
-
-.how-page .how-hero__panel strong {
-  color: var(--how-ink);
-  font-size: clamp(4rem, 7vw, 6rem);
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-}
-
-.how-page .how-hero__panel span {
-  color: var(--how-muted);
-  font-weight: 800;
-  line-height: 1.45;
-}
-
-.how-page .how-hero__panel ul {
-  display: grid;
+  grid-template-columns: 24px 1fr 18px;
   gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.how-page .how-hero__panel li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 36px;
-  color: var(--how-ink);
-  font-weight: 800;
-}
-
-.how-page .how-hero__panel svg {
-  color: var(--how-accent-dark);
-}
-
-.how-page .how-process {
-  position: relative;
-  padding: clamp(74px, 8vw, 118px) 0;
-  background: var(--how-band);
-}
-
-.how-page .how-process::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  left: 50%;
-  z-index: 0;
-  width: 100vw;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, var(--how-band), var(--how-band-strong));
-  border-top: 1px solid var(--how-line);
-}
-
-.how-page .how-process__grid {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(250px, 0.34fr) minmax(0, 1fr);
-  gap: clamp(26px, 4vw, 50px);
-  align-items: start;
-}
-
-.how-page .how-stepper {
-  position: sticky;
-  top: calc(var(--nav-h, 90px) + 30px);
-}
-
-.how-page .how-stepper ol {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.how-page .how-stepper button {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
-  gap: 12px;
   align-items: center;
   width: 100%;
-  min-height: 58px;
-  padding: 10px 12px;
-  border: 1px solid var(--how-line);
-  border-radius: 18px;
-  background: #fff;
-  color: var(--how-ink);
-  font: inherit;
-  font-weight: 900;
+  min-height: 51px;
+  padding: 10px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-weight: 650;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 12px 28px rgba(68, 48, 28, 0.06) !important;
-  transition:
-    transform 160ms ease,
-    border-color 160ms ease,
-    background 160ms ease;
 }
 
-.how-page .how-stepper button:hover,
-.how-page .how-stepper button:focus-visible,
-.how-page .how-stepper button.is-active {
-  transform: translateY(-1px);
-  border-color: var(--how-accent);
-  outline: none;
+.how-stepper button[aria-current] {
+  background: var(--marine);
+  color: var(--cream);
+  border-radius: 6px;
 }
 
-.how-page .how-stepper button.is-active {
-  background: linear-gradient(180deg, rgba(255, 70, 105, 0.08), #fff);
+.how-stepper button:not([aria-current]):hover {
+  background: #dbe6d9;
 }
 
-.how-page .how-stepper span {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 14px;
-  background: #f1e9df;
-  color: var(--how-ink);
-  font-weight: 900;
+.how-detail {
+  align-self: start;
+  padding: clamp(22px, 4vw, 44px);
+  background: var(--cream);
+  border-radius: 12px;
 }
 
-.how-page .how-stepper button.is-active span {
-  background: var(--how-accent);
-  color: #fff;
-}
-
-.how-page .how-detail {
-  display: grid;
-  gap: 20px;
-}
-
-.how-page .how-feature-card {
-  display: grid;
-  gap: 22px;
-  min-height: 430px;
-  padding: clamp(24px, 4vw, 42px);
-  border: 1px solid var(--how-line);
-  border-radius: 34px;
-  background: #fff;
-  box-shadow: var(--how-shadow) !important;
-}
-
-.how-page .how-feature-card__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.how-page .how-feature-card__icon {
-  display: grid;
-  place-items: center;
-  width: 62px;
-  height: 62px;
-  border-radius: 22px;
-  background: #fff3e8;
-  color: var(--how-accent-dark);
-}
-
-.how-page .how-feature-card__icon svg {
-  width: 28px;
-  height: 28px;
-}
-
-.how-page .how-feature-card__count {
-  display: inline-flex;
-  min-height: 34px;
-  align-items: center;
-  padding: 7px 10px;
-  border: 1px solid var(--how-line);
-  border-radius: 999px;
-  color: var(--how-muted);
-  font-size: 0.85rem;
-  font-weight: 900;
-}
-
-.how-page .how-feature-card h2 {
-  max-width: 12ch;
+.how-detail h2 {
   margin: 0;
-  color: var(--how-ink);
-  font-size: clamp(2.3rem, 4.8vw, 5.2rem);
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
+  font: 400 clamp(2rem, 4vw, 3.6rem) / 1 var(--display-font);
+  letter-spacing: -0.045em;
 }
 
-.how-page .how-feature-card p {
-  max-width: 760px;
-  margin: 0;
-  color: var(--how-muted);
-  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+.how-detail p {
+  margin: 14px 0 24px;
+  color: var(--muted);
   line-height: 1.6;
 }
 
-.how-page .how-feature-card ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.how-page .how-feature-card li {
+.how-detail li {
   display: flex;
+  gap: 9px;
   align-items: center;
-  gap: 8px;
-  min-height: 52px;
-  padding: 10px 12px;
-  border: 1px solid var(--how-line);
-  border-radius: 16px;
-  background: #fff9f0;
-  color: var(--how-ink);
-  font-weight: 800;
-  line-height: 1.25;
+  margin-top: 8px;
 }
 
-.how-page .how-feature-card li svg {
-  flex: 0 0 auto;
-  color: var(--how-accent-dark);
-}
-
-.how-page .how-card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.how-page .how-mini-card {
-  display: grid;
-  gap: 12px;
-  min-height: 190px;
-  padding: 18px;
-  border: 1px solid var(--how-line);
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.84);
-  color: var(--how-ink);
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 16px 34px rgba(68, 48, 28, 0.07) !important;
-  transition:
-    transform 160ms ease,
-    border-color 160ms ease,
-    background 160ms ease;
-}
-
-.how-page .how-mini-card:hover,
-.how-page .how-mini-card:focus-visible,
-.how-page .how-mini-card.is-active {
-  transform: translateY(-3px);
-  border-color: var(--how-accent);
-  outline: none;
-  background: #fff;
-}
-
-.how-page .how-mini-card > span {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 16px;
-  background: var(--how-ink);
-  color: #fff;
-}
-
-.how-page .how-mini-card.is-active > span {
-  background: var(--how-accent);
-}
-
-.how-page .how-mini-card strong {
-  color: var(--how-ink);
-  font-size: 1.08rem;
-  line-height: 1.1;
-}
-
-.how-page .how-mini-card small {
-  color: var(--how-muted);
-  font-size: 0.92rem;
-  line-height: 1.45;
-}
-
-.how-page .how-final {
-  padding: clamp(72px, 8vw, 116px) 0;
-  background: var(--how-bg);
-}
-
-.how-page .how-final__panel {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
-  align-items: center;
-  padding: clamp(24px, 4vw, 42px);
-  border: 1px solid var(--how-line);
-  border-radius: 32px;
-  background: #fff;
-  box-shadow: var(--how-shadow) !important;
-}
-
-.how-page .how-final h2 {
-  max-width: 12ch;
-  margin: 0;
-  color: var(--how-ink);
-  font-size: clamp(2.1rem, 4.5vw, 4.8rem);
-  font-weight: 900;
-  letter-spacing: -0.05em;
-  line-height: 0.96;
-}
-
-@media (max-width: 1080px) {
-  .how-page .how-hero__grid,
-  .how-page .how-process__grid,
-  .how-page .how-final__panel {
-    grid-template-columns: 1fr;
-  }
-
-  .how-page .how-stepper {
-    position: static;
-  }
-
-  .how-page .how-stepper ol {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.how-detail svg {
+  color: var(--accent);
 }
 
 @media (max-width: 760px) {
-  .how-page {
-    overflow-x: hidden;
-  }
-
-  .how-page .how-shell {
-    width: min(100% - 24px, 560px);
-    box-sizing: border-box;
-  }
-
-  .how-page .how-hero {
-    padding: calc(var(--nav-h, 72px) + 48px) 10px 58px;
-  }
-
-  .how-page .how-hero h1 {
-    font-size: clamp(2.7rem, 13vw, 4.25rem);
-    overflow-wrap: anywhere;
-  }
-
-  .how-page .how-process,
-  .how-page .how-final {
-    padding-inline: 10px;
-  }
-
-  .how-page .how-process > .how-shell {
-    width: min(100%, 560px);
-    padding: clamp(22px, 6vw, 30px);
-    border: 1px solid var(--how-line);
-    border-radius: 24px;
-    background: rgba(255, 255, 255, 0.34);
-    overflow: hidden;
-  }
-
-  .how-page .how-hero__grid,
-  .how-page .how-process__grid,
-  .how-page .how-detail,
-  .how-page .how-card-grid,
-  .how-page .how-feature-card,
-  .how-page .how-final__panel {
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .how-page .how-feature-card h2,
-  .how-page .how-final h2 {
-    font-size: clamp(2rem, 10vw, 3rem);
-    overflow-wrap: anywhere;
-  }
-
-  .how-page .how-hero__actions,
-  .how-page .how-btn,
-  .how-page .how-card-grid,
-  .how-page .how-feature-card ul,
-  .how-page .how-stepper ol {
+  .how-intro,
+  .how-process__layout {
     grid-template-columns: 1fr;
-  }
-
-  .how-page .how-hero__actions {
-    display: grid;
-  }
-
-  .how-page .how-feature-card,
-  .how-page .how-final__panel {
-    border-radius: 24px;
-  }
-
-  .how-page .how-feature-card {
-    min-height: auto;
-  }
-
-  .how-page .how-feature-card__top {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .how-page .how-mini-card {
-    min-height: auto;
-  }
-}
-
-@media (max-width: 390px) {
-  .how-page .how-shell {
-    width: min(100% - 18px, 560px);
-  }
-
-  .how-page .how-hero__panel,
-  .how-page .how-feature-card,
-  .how-page .how-mini-card,
-  .how-page .how-final__panel {
-    padding: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .how-page *,
-  .how-page *::before,
-  .how-page *::after {
-    transition: none !important;
   }
 }

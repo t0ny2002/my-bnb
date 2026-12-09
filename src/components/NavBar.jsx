@@ -1,187 +1,112 @@
-// src/components/Navbar.jsx
-import { NavLink, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { NavLink, Routes, Route, Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
-
+import { FiArrowRight, FiMenu, FiX } from 'react-icons/fi';
 import Home from '../pages/Home';
 import About from '../pages/About';
 import HowItWorks from '../pages/HowItWorks';
 import Contact from '../pages/Contact';
 import Portfolio from '../pages/Portfolio';
+import BrandLogo from './BrandLogo';
 import SiteFooter from './SiteFooter';
 
-function LoadingOverlay() {
-  return (
-    <div className="loading-overlay" role="status" aria-live="polite">
-      <div className="loading-content">
-        <div className="spinner" aria-hidden="true">
-          <span />
-        </div>
-        <p className="loading-text">Loading</p>
-      </div>
-    </div>
-  );
-}
+const NAV_LINKS = [
+  ['How it works', '/how'],
+  ['About us', '/about'],
+  ['Our stays', '/portfolio'],
+  ['Contact', '/contact'],
+];
 
-export default function Navbar() {
-  // Mobile drawer state
+export default function NavBar() {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef(null);
   const drawerRef = useRef(null);
-  const loc = useLocation();
 
-  const [isLoading, setIsLoading] = useState(false);
-  const isFirstLoad = useRef(true);
-
-  // Close drawer on route change
   useEffect(() => {
-    setOpen(false);
-    if (isFirstLoad.current) {
-      isFirstLoad.current = false;
-      return;
-    }
+    if (!open) return;
 
-    setIsLoading(true);
-    const timer = setTimeout(() => setIsLoading(false), 600);
+    const drawer = drawerRef.current;
+    const trigger = triggerRef.current;
+    drawer.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
-    return () => clearTimeout(timer);
-  }, [loc.pathname]);
-
-  // Lock scroll + ESC + outside click
-  useEffect(() => {
-    document.body.classList.toggle('nav-open', open);
-    const onKey = (e) => e.key === 'Escape' && setOpen(false);
-    const onOutside = (e) => {
-      if (!open) return;
-      if (drawerRef.current && !drawerRef.current.contains(e.target))
-        setOpen(false);
+    const desktop = window.matchMedia('(min-width: 861px)');
+    const closeOnDesktop = (event) => {
+      if (event.matches) setOpen(false);
     };
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('pointerdown', onOutside);
+    desktop.addEventListener('change', closeOnDesktop);
+
     return () => {
-      document.body.classList.remove('nav-open');
-      window.removeEventListener('keydown', onKey);
-      window.removeEventListener('pointerdown', onOutside);
+      desktop.removeEventListener('change', closeOnDesktop);
+      drawer.close();
+      document.body.style.overflow = previousOverflow;
+      trigger?.focus({ preventScroll: true });
     };
   }, [open]);
 
+  const closeMenu = () => setOpen(false);
+
   return (
-    <div>
-      {isLoading && <LoadingOverlay />}
+    <>
       <header className="nav">
-        <div className="nav__left">
-          <Link
-            reloadDocument
-            to="/"
-            className="logoLink"
-            aria-label="Go to homepage"
-          >
-            <img src="/logo-mark.png" alt="" className="logoMark" />
-          </Link>
-        </div>
-
-        {/* Desktop center links */}
-        <nav className="nav__center">
-          <NavLink reloadDocument to="/about" className="nav__link">
-            About Us
-          </NavLink>
-          <NavLink reloadDocument to="/how" className="nav__link">
-            How it Works
-          </NavLink>
-          <NavLink reloadDocument to="/portfolio" className="nav__link">
-            Our Portfolio
-          </NavLink>
-          <NavLink reloadDocument to="/contact" className="nav__link">
-            Contact
-          </NavLink>
-        </nav>
-
-        {/* Desktop CTA */}
-        <div className="nav__right">
-          <Link
-            className="btn small appraisal-button"
-            to="/contact"
-            reloadDocument
-          >
-            Get an Appraisal
-          </Link>
-        </div>
-
-        {/* Mobile hamburger (hidden on desktop via CSS) */}
-        <button
-          className={`hamburger ${open ? 'is-active' : ''}`}
-          aria-label="Toggle menu"
-          aria-controls="mobile-drawer"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-      </header>
-
-      {/* Mobile scrim + drawer */}
-      <div className={`mnav__scrim ${open ? 'is-visible' : ''}`} />
-      <aside
-        id="mobile-drawer"
-        ref={drawerRef}
-        className={`mnav__drawer ${open ? 'is-open' : ''}`}
-        role="dialog"
-        aria-modal="true"
-        aria-label="Mobile menu"
-      >
-        <div className="mnav__header">
-          <Link
-            reloadDocument
-            to="/"
-            className="mnav__brand"
-            aria-label="Go to homepage"
-          >
-            <img src="/logo-mark.png" alt="" className="mnav__logo" />
+        <div className="nav__inner">
+          <BrandLogo />
+          <nav className="nav__links" aria-label="Main navigation">
+            {NAV_LINKS.map(([label, to]) => (
+              <NavLink key={to} to={to}>
+                {label}
+              </NavLink>
+            ))}
+          </nav>
+          <Link className="btn btn-primary nav__appraisal" to="/contact">
+            Get an appraisal <FiArrowRight aria-hidden="true" />
           </Link>
           <button
+            className="nav__menu"
             type="button"
-            className="mnav__close"
-            aria-label="Close menu"
-            onClick={() => setOpen(false)}
+            ref={triggerRef}
+            aria-expanded={open}
+            aria-controls="mobile-drawer"
+            onClick={() => setOpen(true)}
           >
-            <span />
-            <span />
+            <FiMenu aria-hidden="true" /> Menu
           </button>
         </div>
+      </header>
 
-        <nav className="mnav__nav" aria-label="Mobile navigation">
-          <ul className="mnav__list">
-            <li>
-              <NavLink reloadDocument to="/about" className="mnav__link">
-                About Us
+      <dialog
+        id="mobile-drawer"
+        className="mobile-menu"
+        ref={drawerRef}
+        aria-label="Mobile menu"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeMenu();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMenu();
+        }}
+      >
+        <div className="mobile-menu__panel">
+          <div className="mobile-menu__header">
+            <BrandLogo onClick={closeMenu} />
+            <button type="button" className="nav__menu" onClick={closeMenu}>
+              <FiX aria-hidden="true" /> Close
+            </button>
+          </div>
+          <nav aria-label="Mobile navigation">
+            {NAV_LINKS.map(([label, to]) => (
+              <NavLink key={to} to={to} onClick={closeMenu}>
+                {label} <FiArrowRight aria-hidden="true" />
               </NavLink>
-            </li>
-            <li>
-              <NavLink reloadDocument to="/how" className="mnav__link">
-                How it Works
-              </NavLink>
-            </li>
-            <li>
-              <NavLink reloadDocument to="/portfolio" className="mnav__link">
-                Our Portfolio
-              </NavLink>
-            </li>
-            <li>
-              <NavLink reloadDocument to="/contact" className="mnav__link">
-                Contact
-              </NavLink>
-            </li>
-          </ul>
-        </nav>
-
-        <div className="mnav__cta">
-          <Link reloadDocument to="/contact" className="btn btn-primary">
-            Free Appraisal
+            ))}
+          </nav>
+          <Link className="btn btn-primary" to="/contact" onClick={closeMenu}>
+            Get an appraisal <FiArrowRight aria-hidden="true" />
           </Link>
         </div>
-      </aside>
+      </dialog>
 
-      {/* ROUTES (kept as you had them) */}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -190,6 +115,6 @@ export default function Navbar() {
         <Route path="/portfolio" element={<Portfolio />} />
       </Routes>
       <SiteFooter />
-    </div>
+    </>
   );
 }

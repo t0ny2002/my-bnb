@@ -20,8 +20,6 @@ const PORTFOLIO = [
     ],
     address: 'Clarence St, Sydney NSW',
     alias: 'Luxe CBD Sanctuary',
-    profile: 'A short-stay apartment in the heart of Sydney.',
-    highlight: 'CBD location',
   },
   {
     id: 'pyrmont',
@@ -32,8 +30,7 @@ const PORTFOLIO = [
     ],
     address: 'Pyrmont Street, Pyrmont NSW',
     alias: 'Harbourside Hideaway',
-    profile: 'Harbourside apartment tuned for calm, polished short stays.',
-    highlight: 'Harbour-side',
+    profile: 'A quiet base in Pyrmont near the harbour.',
   },
   {
     id: 'signature-residence',
@@ -50,9 +47,7 @@ const PORTFOLIO = [
     ],
     address: 'York St, Sydney NSW',
     alias: 'Urban Horizon Suite',
-    profile:
-      'CBD-facing suite with amenity-led appeal and strong group demand.',
-    highlight: 'CBD location',
+    profile: 'A city apartment with a pool in the building.',
   },
   {
     id: 'york-3',
@@ -63,9 +58,6 @@ const PORTFOLIO = [
     ],
     address: 'York St, Sydney NSW',
     alias: 'Skyline Retreat',
-    profile:
-      'Light-filled stay with city outlooks and an efficient guest setup.',
-    highlight: 'Skyline outlook',
   },
   {
     id: 'york-4',
@@ -76,9 +68,6 @@ const PORTFOLIO = [
     ],
     address: 'York St, Sydney NSW',
     alias: 'Luxury Condo CBD',
-    profile:
-      'Light-filled stay with city outlooks and an efficient guest setup.',
-    highlight: 'Skyline outlook',
   },
 ];
 
@@ -117,20 +106,16 @@ const PortfolioCard = memo(function PortfolioCard({
     <article className="portfolio-card">
       <div className="portfolio-card__media">
         {activeImage ? (
-          <>
-            <img
-              src={activeImage}
-              alt={`${property.alias} at ${property.address}`}
-              className="portfolio-card__image"
-              width="1400"
-              height="875"
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchPriority={index === 0 ? 'high' : 'auto'}
-              decoding="async"
-            />
-
-            <span className="portfolio-card__badge">{property.highlight}</span>
-          </>
+          <img
+            src={activeImage}
+            alt={`${property.alias} at ${property.address}`}
+            className="portfolio-card__image"
+            width="1400"
+            height="875"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchPriority={index === 0 ? 'high' : 'auto'}
+            decoding="async"
+          />
         ) : (
           <div className="portfolio-card__placeholder">
             <FiHome aria-hidden="true" />
@@ -189,10 +174,10 @@ const PortfolioCard = memo(function PortfolioCard({
 
         <button
           type="button"
-          className="portfolio-card__cta"
+          className="btn btn-primary portfolio-card__cta"
           onClick={handleRequest}
         >
-          Request Booking
+          Enquire about this stay
           <FiArrowRight aria-hidden="true" />
         </button>
       </div>
@@ -211,13 +196,17 @@ export default function Portfolio() {
   return (
     <>
       <main
-        className="portfolio-page portfolio-list"
+        className="portfolio-page page-intro"
         aria-labelledby="portfolio-heading"
       >
-        <div className="portfolio-shell">
+        <div className="page-shell">
           <header className="portfolio-list__header">
-            <h1 id="portfolio-heading">Our Portfolio</h1>
-            <p>Explore our short-stay apartments across Sydney.</p>
+            <h1 id="portfolio-heading" className="page-heading">
+              Stay in Sydney
+            </h1>
+            <p className="page-lead">
+              Browse the apartments we manage in the CBD, Haymarket and Pyrmont.
+            </p>
           </header>
 
           <div className="portfolio-grid">
@@ -230,14 +219,6 @@ export default function Portfolio() {
               />
             ))}
           </div>
-
-          <aside className="portfolio-note">
-            <FiArrowRight aria-hidden="true" />
-            <span>
-              Every property is prepared for short-stay comfort, guest
-              screening, and straightforward booking enquiries.
-            </span>
-          </aside>
         </div>
       </main>
 

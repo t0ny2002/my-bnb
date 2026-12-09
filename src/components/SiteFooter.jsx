@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { FiArrowUpRight, FiMail, FiMapPin, FiPhone } from 'react-icons/fi';
+import BrandLogo from './BrandLogo';
 import './SiteFooter.css';
 
 const NAV_LINKS = [
-  ['About Us', '/about'],
-  ['How it Works', '/how'],
-  ['Our Portfolio', '/portfolio'],
+  ['About us', '/about'],
+  ['How it works', '/how'],
+  ['Our stays', '/portfolio'],
   ['Contact', '/contact'],
 ];
 
@@ -23,20 +24,18 @@ export default function SiteFooter() {
     <footer className="site-footer" aria-labelledby="footer-title">
       <div className="site-footer__inner">
         <div className="site-footer__brand">
-          <Link to="/" className="site-footer__logo" aria-label="Go home">
-            <img src="/footer-logo.png" alt="" />
-          </Link>
+          <BrandLogo />
           <p id="footer-title">
-            Calm, compliance-first Airbnb management for Sydney property owners.
+            Airbnb management and guaranteed rent in Sydney.
           </p>
-          <Link className="site-footer__primary" to="/contact">
-            Get an Appraisal
+          <Link className="text-link" to="/contact">
+            Get an appraisal
             <FiArrowUpRight aria-hidden="true" />
           </Link>
         </div>
 
         <nav className="site-footer__group" aria-label="Footer navigation">
-          <h2>Navigate</h2>
+          <h2>Explore</h2>
           <ul>
             {NAV_LINKS.map(([label, to]) => (
               <li key={to}>
@@ -58,8 +57,8 @@ export default function SiteFooter() {
         </div>
 
         <address className="site-footer__contact">
-          <h2>Contact Us</h2>
-          <a href="tel:+61449537675">
+          <h2>Contact</h2>
+          <a href="tel:+61431851428">
             <FiPhone aria-hidden="true" />
             <span>0431 851 428</span>
           </a>

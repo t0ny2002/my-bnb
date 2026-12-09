@@ -1,222 +1,74 @@
-// src/pages/About.jsx
-import { motion as Motion } from 'framer-motion';
-import {
-  FiBarChart2,
-  FiCheckCircle,
-  FiFileText,
-  FiHome,
-  FiShield,
-  FiUsers,
-} from 'react-icons/fi';
+import { Link } from 'react-router-dom';
+import { FiArrowRight } from 'react-icons/fi';
 import './About.css';
 
-const SERVICES = [
-  {
-    title: 'Guaranteed Rent (Head-Lease)',
-    text: 'fixed weekly rent, zero vacancy risk.',
-    icon: <FiHome />,
-  },
-  {
-    title: 'Management Agreement',
-    text: 'performance-based income with full end-to-end management.',
-    icon: <FiBarChart2 />,
-  },
+const PROPERTY_CARE = [
+  [
+    'Strata and the building',
+    'We review the by-laws and short-stay requirements that apply to your address before we list.',
+  ],
+  [
+    'Guest screening',
+    'We check guests before arrival, set a no-party rule and use noise alerts to flag disturbances.',
+  ],
+  [
+    'Between stays',
+    'We organise linen and cleaning, check the property and follow up on repairs when needed.',
+  ],
+  [
+    'Owner statements',
+    'We send itemised monthly statements so you can see the income and expenses for your place.',
+  ],
 ];
-
-const PROTECTION = [
-  {
-    title: '2-Night Minimum Stays',
-    text: 'Prevents quick party-style bookings and encourages genuine travelers.',
-    icon: <FiShield />,
-  },
-  {
-    title: 'Noise Monitoring',
-    text: 'Smart decibel meters alert us to disturbances early so we can act fast.',
-    icon: <FiCheckCircle />,
-  },
-  {
-    title: 'Guest Screening',
-    text: 'Every booking is ID-verified and cross-checked through trusted platforms.',
-    icon: <FiUsers />,
-  },
-  {
-    title: 'Insurance & Compliance',
-    text: 'Full coverage plus council and strata-friendly practices.',
-    icon: <FiFileText />,
-  },
-];
-
-const TAGS = [
-  'Setup & Styling',
-  'Listings & Pricing',
-  'Guest Screening',
-  'Hotel-grade Cleaning',
-  'Monthly Statements',
-];
-
-const VALUES = [
-  {
-    title: 'Transparency',
-    text: 'Clear reports, itemised statements, and open-book communication.',
-  },
-  {
-    title: 'Consistency',
-    text: 'Standardised operations that deliver repeatable, reliable outcomes.',
-  },
-  {
-    title: 'Protection',
-    text: 'Screened guests, 2 night, and proactive property care.',
-  },
-];
-
-const SECTION_WRAP = {
-  hidden: { opacity: 1 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.05 },
-  },
-};
-
-const SECTION_ITEM = {
-  hidden: { opacity: 0, y: 18 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-  },
-};
 
 export default function About() {
   return (
     <main className="about-page" aria-labelledby="about-title">
-      <section className="about-band about-band--light about-band--top">
-        <div className="about-shell">
-          <div className="about-section-head">
-            <p className="about-eyebrow">Where We Are Today</p>
-            <h1 id="about-title">Professional hosting, owner-first reporting.</h1>
-            <p>
-              We’re a Sydney-based short-stay operator focused on{' '}
-              <strong>clean</strong>, <strong>reliable</strong>, and{' '}
-              <strong>compliance-first</strong> hosting. Our mission is simple:
-              treat your property like a professional asset, deliver consistent,
-              predictable returns, and protect your long-term value with
-              transparent reporting and world-class operations.
+      <section className="page-intro">
+        <div className="page-shell about-intro">
+          <div>
+            <h1 id="about-title" className="page-heading">
+              About Crownstone Quarters
+            </h1>
+            <p className="page-lead">
+              We’re a Sydney short-stay operator. We work with apartment owners
+              who want to let their place without also running the listing,
+              fielding guest messages and arranging the cleaners.
             </p>
           </div>
-
-          <div className="about-feature-grid">
-            <Motion.article
-              className="about-feature-card"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45 }}
-            >
-              <div className="about-card-head">
-                <span className="about-card-mark">01</span>
-                <h3>What We Do</h3>
-              </div>
-              <div className="about-service-list">
-                {SERVICES.map(({ title, text, icon }) => (
-                  <div className="about-service" key={title}>
-                    <span className="about-service__icon" aria-hidden="true">
-                      {icon}
-                    </span>
-                    <p>
-                      <strong>{title}</strong> - {text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <div className="about-tags" aria-label="Services">
-                {TAGS.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </Motion.article>
-
-            <Motion.article
-              className="about-feature-card about-feature-card--accent"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-            >
-              <div className="about-card-head">
-                <span className="about-card-mark">02</span>
-                <h3>How Do We Protect Your Property</h3>
-              </div>
-              <div className="about-protection-list">
-                {PROTECTION.map(({ title, text, icon }) => (
-                  <div className="about-protection" key={title}>
-                    <span className="about-protection__icon" aria-hidden="true">
-                      {icon}
-                    </span>
-                    <p>
-                      <strong>{title}:</strong> {text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Motion.article>
-          </div>
-
-          <div className="about-values-grid">
-            {VALUES.map((value) => (
-              <Motion.article
-                className="about-value-card"
-                key={value.title}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.4 }}
-              >
-                <span aria-hidden="true" />
-                <h3>{value.title}</h3>
-                <p>{value.text}</p>
-              </Motion.article>
-            ))}
-          </div>
+          <figure>
+            <img
+              src="/portfolio/harris-street-1.jpg"
+              alt="A living room and dining area in a Sydney apartment"
+              decoding="async"
+            />
+          </figure>
         </div>
       </section>
 
-      <Motion.section
-        className="about-hero"
-        variants={SECTION_WRAP}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-      >
-        <div className="about-shell about-hero__grid">
-          <div className="about-hero__intro">
-            <Motion.p className="about-eyebrow" variants={SECTION_ITEM}>
-              Built for Property Owners
-            </Motion.p>
-            <Motion.h2 variants={SECTION_ITEM}>
-              More visibility. Less day-to-day work.
-            </Motion.h2>
+      <section className="about-care">
+        <div className="page-shell about-care__layout">
+          <div>
+            <h2>How we look after your place</h2>
+            <p>
+              At the appraisal, we talk through how you use the property and
+              which arrangement suits you. We offer a fixed-rent lease or manage
+              short stays on your behalf.
+            </p>
+            <Link to="/how" className="text-link">
+              See how it works <FiArrowRight aria-hidden="true" />
+            </Link>
           </div>
-
-          <Motion.div className="about-owner-card" variants={SECTION_ITEM}>
-            <h2>What You Can Expect</h2>
-            <p>
-              We handle guest communication, pricing, cleaning coordination and
-              property checks, so you are not pulled into the daily demands of
-              short-stay hosting.
-            </p>
-            <p>
-              You receive clear statements and straightforward updates, giving
-              you an accurate view of performance without having to chase for
-              information.
-            </p>
-            <p>
-              Your property is supported by consistent operating standards,
-              proactive issue management and a team accountable for protecting
-              its condition and long-term value.
-            </p>
-          </Motion.div>
+          <dl>
+            {PROPERTY_CARE.map(([title, text]) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </Motion.section>
+      </section>
     </main>
   );
 }
