@@ -123,8 +123,8 @@ export default function BookingModal({ property, onClose }) {
       setError('Check-out must be after check-in.');
       return;
     }
-    if (guests < 1 || guests > property.maxGuests) {
-      setError(`Guests must be between 1 and ${property.maxGuests}.`);
+    if (!Number.isInteger(guests) || guests < 1) {
+      setError('Enter the number of guests.');
       return;
     }
 
@@ -226,11 +226,10 @@ export default function BookingModal({ property, onClose }) {
 
               <div className="booking-row">
                 <label>
-                  Guests (max {property.maxGuests})
+                  Guests
                   <input
                     type="number"
                     min={1}
-                    max={property.maxGuests}
                     value={guests}
                     onChange={(e) => setGuests(Number(e.target.value))}
                   />

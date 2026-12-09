@@ -13,15 +13,15 @@ import {
 import './Home.css';
 
 const HERO_IMAGES_LEFT = [
-  '/38-york-st-2.png',
-  '/243-Pyrmont-St-pic-2.png',
-  '/50-murray-st-1.png',
+  '/city-gallery-2.png',
+  '/harbourside-gallery-2.png',
+  '/pyrmont-gallery-1.png',
 ];
 
 const HERO_IMAGES_RIGHT = [
-  '/38-york-st-3.png',
-  '/50-murray-st-2.png',
-  '/243-Pyrmont-St-pic-3-compressed.jpg',
+  '/city-gallery-3.png',
+  '/pyrmont-gallery-2.png',
+  '/harbourside-gallery-3-compressed.jpg',
 ];
 
 const TRUST_ITEMS = ['STRA-aware', 'No-party policy', 'Insurer-backed cover*'];
