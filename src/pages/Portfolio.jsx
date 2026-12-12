@@ -34,7 +34,11 @@ const PORTFOLIO = [
   },
   {
     id: 'signature-residence',
-    images: [],
+    images: [
+      '/portfolio/signature-residence-1.jpg',
+      '/portfolio/signature-residence-2.jpg',
+      '/portfolio/signature-residence-3.jpg',
+    ],
     address: 'Harbour St Haymarket',
     alias: 'The Signature Residence | CBD 3BR | Pool |',
   },
